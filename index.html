@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+<title>Football Petition</title>
+<meta name="google-site-verification" content="PxtQ66f6okom_QS0fC8k3qgQkuwyQelw0R8NoTNOdE4" />
+<style>
+.language{
+    position:fixed;
+    top:20px;
+    right:20px;
+    z-index:1000;
+}
+body{
+    margin:0;
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.65),rgba(0,30,60,0.8)),
+    url("stadium.jpg");
+
+    background-size:cover;
+    background-position:center;
+
+    font-family:Arial;
+    color:white;
+
+    display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:flex-start;
+padding-top:50px;
+}
+
+
+.card{
+    width:420px;
+    background:rgba(10,20,40,0.95);
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 0 40px black;
+}
+
+
+.logo{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid gold;
+}
+
+
+h1{
+    color:#ffd700;
+}
+
+
+button{
+    margin-top:20px;
+    padding:15px 40px;
+    border:0;
+    border-radius:30px;
+    background:#008cff;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+}
+
+
+button:disabled{
+    background:gray;
+}
+
+
+.bar{
+    width:100%;
+    height:25px;
+    background:#222;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:20px;
+}
+
+
+.fill{
+    height:100%;
+    width:0%;
+    background:#00ff88;
+
+    @media (max-width:600px){
+
+    body{
+        padding-top:20px;
+    }
+
+    .card{
+        width:90%;
+        padding:25px;
+        border-radius:20px;
+    }
+
+    .logo{
+        width:140px;
+        height:140px;
+    }
+
+    h1{
+        font-size:32px;
+    }
+
+    p{
+        font-size:18px;
+    }
+
+    button{
+        width:90%;
+        font-size:22px;
+        padding:18px;
+    }
+
+    .bar{
+        height:30px;
+    }
+}
+}
+
+
+</style>
+</head>
+
+
+<body>
+
+<body>
+
+<div class="language">
+<button>🌐 Language</button>
+
+<div class="languages">
+<div class="languages">
+<p onclick="changeLanguage('en')">🇬🇧 English</p>
+<p onclick="changeLanguage('es')">🇪🇸 Español</p>
+<p onclick="changeLanguage('sr')">🇷🇸 Srpski</p>
+<p onclick="changeLanguage('de')">🇩🇪 Deutsch</p>
+</div>
+</div>
+
+</div>
+
+
+<div class="card">
+<div class="card">
+
+<img src="infantino.jpg" class="logo">
+
+<h1 id="title2">infantino OUT</h1>
+
+
+<p id="desc3">Fans around the world want changes in football</p>
+
+
+
+<h2 id="signatureCount">0/50000 signatures</h2>
+
+
+<div class="bar">
+<div class="fill" id="fill"></div>
+</div>
+
+
+<p id="percent">
+0% completed
+</p>
+
+
+
+
+<button id="btn">
+Sign Petition
+</button>
+
+
+</div>
+<div class="about">
+
+<h1>📄 About the Petition</h1>
+
+<p id="desc1">This petition was created for football fans around the world</p>
+
+<p id="desc2">Our goal is to bring supporters together and show that fans have a voice.</p>
+
+</div>
+
+
+<script>
+
+async function load(){
+
+    let response = await fetch("/signatures");
+
+    let data = await response.json();
+
+    show(data.signatures);
+
+}
+
+
+
+function show(number){
+
+    document.getElementById("signatureCount").innerHTML =
+    number + " / 5,000,000 signatures";
+
+
+    let percent = number / 5000000 * 100;
+
+
+    document.getElementById("fill").style.width =
+    percent + "%";
+
+
+    document.getElementById("percent").innerHTML =
+    percent.toFixed(5) + "% completed";
+
+}
+
+
+
+document.getElementById("btn").onclick = async function(){
+
+
+    if(localStorage.getItem("signed") === "yes"){
+
+        return;
+
+    }
+
+
+    let response = await fetch("/sign",{
+
+        method:"POST"
+
+    });
+
+
+    let data = await response.json();
+
+
+    show(data.signatures);
+
+
+    localStorage.setItem("signed","yes");
+
+
+    this.innerHTML="Completed";
+
+    this.disabled=true;
+
+
+};
+
+
+
+window.onload=function(){
+
+    load();
+
+
+    if(localStorage.getItem("signed") === "yes"){
+
+        document.getElementById("btn").innerHTML="Completed";
+
+        document.getElementById("btn").disabled=true;
+
+    }
+
+};
+
+function changeLanguage(lang) {
+
+    if (lang === "sr") {
+        document.getElementById("desc1").innerHTML = "Ova peticija je napravljena za ljubitelje fudbala širom svijeta";
+        document.getElementById("desc2").innerHTML = "Naš cilj je spojiti navijače i pokazati da glas fanova ima značaj.";
+        document.getElementById("desc3").innerHTML = "Navijači širom svijeta žele promjene u fudbalu";
+        document.getElementById("title2").innerHTML = "Infantino NAPOLJE";
+        if(localStorage.getItem("signed") === "yes"){
+    document.getElementById("btn").innerHTML = "Završeno";
+}else{
+    document.getElementById("btn").innerHTML = "Potpiši peticiju";
+}
+       
+        
+    }
+
+    if (lang === "en") {
+        document.getElementById("desc1").innerHTML = "This petition was created for football fans around the world";
+        document.getElementById("desc2").innerHTML = "Our goal is to bring supporters together and show that fans have a voice.";
+        document.getElementById("desc3").innerHTML = "Fans around the world want changes in football";
+        document.getElementById("title2").innerHTML = "Infantino OUT";
+        if(localStorage.getItem("signed") === "yes"){
+    document.getElementById("btn").innerHTML = "Completed";
+}else{
+    document.getElementById("btn").innerHTML = "Sign Petition";
+}
+       
+    }
+
+    if (lang === "es") {
+    document.getElementById("desc1").innerHTML = "Esta petición fue creada para los aficionados al fútbol de todo el mundo";
+    document.getElementById("desc2").innerHTML = "Nuestro objetivo es unir a los aficionados y demostrar que su voz importa.";
+    document.getElementById("desc3").innerHTML = "Los aficionados de todo el mundo quieren cambios en el fútbol";
+    document.getElementById("title2").innerHTML = "INFANTINO FUERA";
+    if(localStorage.getItem("signed") === "yes"){
+    document.getElementById("btn").innerHTML = "Completado";
+}else{
+    document.getElementById("btn").innerHTML = "Firmar petición";
+}
+    ;
+}
+if (lang === "de") {
+    document.getElementById("desc1").innerHTML = "Diese Petition wurde für Fußballfans auf der ganzen Welt erstellt";
+    document.getElementById("desc2").innerHTML = "Unser Ziel ist es, Fans zusammenzubringen und zu zeigen, dass ihre Stimme zählt.";
+    document.getElementById("desc3").innerHTML = "Fans auf der ganzen Welt wollen Veränderungen im Fußball";
+    document.getElementById("title2").innerHTML = "INFANTINO RAUS";
+    if(localStorage.getItem("signed") === "yes"){
+    document.getElementById("btn").innerHTML = "Abgeschlossen";
+}else{
+    document.getElementById("btn").innerHTML = "Petition unterschreiben";
+}
+}
+}
+
+</script>
+
+
+</body>
+</html>
